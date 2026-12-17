@@ -192,6 +192,35 @@ window.__ModuleLoader__.load({
 .su-pickpanel label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--dsw-alias-label-secondary)}
 .su-pickpanel input{height:30px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12.5px;padding:0 8px}
 @media (max-width:900px){.su-thead,.su-row,.su-subrow{grid-template-columns:24px minmax(0,1fr) 110px 84px 0 0}.su-thead>div:nth-child(5),.su-thead>div:nth-child(6),.su-row>div:nth-child(5),.su-row>div:nth-child(6),.su-subrow>div:nth-child(5),.su-subrow>div:nth-child(6){display:none}}
+.su-root{background:linear-gradient(180deg,color-mix(in srgb,#4D6BFE 5%,var(--dsw-alias-bg-base)) 0,var(--dsw-alias-bg-base) 280px)}
+.su-hero{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:14px;border-radius:16px;border:1px solid color-mix(in srgb,#4D6BFE 22%,var(--dsw-alias-border-l1));background:linear-gradient(120deg,color-mix(in srgb,#4D6BFE 13%,var(--dsw-alias-bg-layer-1)),color-mix(in srgb,#8B5CF6 9%,var(--dsw-alias-bg-layer-1)) 52%,var(--dsw-alias-bg-layer-1))}
+.su-hero-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4D6BFE,#8B5CF6);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 40px;box-shadow:0 4px 14px color-mix(in srgb,#4D6BFE 40%,transparent)}
+.su-hero-text{min-width:0}
+.su-hero .su-head-actions{margin-left:auto}
+.su-btn.primary{background:linear-gradient(135deg,#4D6BFE,#6366F1);color:#fff;border-color:transparent}
+.su-btn.primary:hover{filter:brightness(1.06);border-color:transparent}
+.su-seg button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 16%,var(--dsw-alias-bg-layer-1)),color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,var(--dsw-alias-bg-layer-1)));color:var(--dsw-alias-brand-primary)}
+.su-range svg{color:var(--dsw-alias-brand-primary)}
+.su-kpi{--acc:#4D6BFE;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--dsw-alias-bg-layer-1)),var(--dsw-alias-bg-layer-1) 64%);border-color:color-mix(in srgb,var(--acc) 24%,var(--dsw-alias-border-l1))}
+.su-k1{--acc:#4D6BFE}.su-k2{--acc:#F59E0B}.su-k3{--acc:#8B5CF6}.su-k4{--acc:#10B981}
+.su-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.su-kpi-icon{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,transparent);flex:0 0 26px}
+.su-kpi-icon svg{width:15px;height:15px}
+.su-card{position:relative}
+.su-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#4D6BFE,#8B5CF6,#EC4899);opacity:.6}
+.su-cardicon{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:0 0 24px}
+.su-cardicon svg{width:14px;height:14px}
+.su-cardicon.blue{background:color-mix(in srgb,#4D6BFE 15%,transparent);color:#4D6BFE}
+.su-cardicon.violet{background:color-mix(in srgb,#8B5CF6 15%,transparent);color:#8B5CF6}
+.su-bars .su-bar{background:linear-gradient(180deg,#7C93FF,#4D6BFE)}
+.su-bars.cost .su-bar{background:linear-gradient(180deg,#FBBF24,#F59E0B)}
+.su-barcol:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent);border-radius:6px}
+.su-avatar{width:28px;height:28px;border-radius:9px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.su-sinfo{display:flex;align-items:center;gap:10px;min-width:0}
+.su-sname{min-width:0;flex:1}
+.su-ws{font-size:11px;padding:1px 7px;border-radius:99px;color:var(--acc,var(--dsw-alias-label-secondary));background:color-mix(in srgb,var(--acc,#8B5CF6) 12%,transparent);white-space:nowrap}
+.su-subbadge{color:#8B5CF6;background:color-mix(in srgb,#8B5CF6 13%,transparent)}
+.su-thead{background:linear-gradient(180deg,color-mix(in srgb,#4D6BFE 5%,transparent),transparent)}
 `;
 
     const pad2 = (n) => String(n).padStart(2, '0');
@@ -223,6 +252,16 @@ window.__ModuleLoader__.load({
     const fmtUsd = (n) => (n === null || n === undefined ? '—' : '$' + (Math.abs(n) >= 1 ? n.toFixed(2) : n.toPrecision(2)));
     const fmtCny = (n) => (n === null || n === undefined ? '—' : '¥' + (Math.abs(n) >= 1 ? n.toFixed(2) : n.toPrecision(2)));
     const fmtShare = (n) => (Math.abs(n) >= 1 ? n.toFixed(2) : n.toPrecision(2));
+    const AVATAR_COLORS = ['#4D6BFE', '#8B5CF6', '#EC4899', '#F59E0B', '#10B981', '#06B6D4', '#EF4444', '#6366F1'];
+    function hashColor(s) {
+      let h = 0;
+      for (const ch of String(s || '')) h = (Math.imul(h, 31) + (ch.codePointAt(0) || 0)) >>> 0;
+      return AVATAR_COLORS[h % AVATAR_COLORS.length];
+    }
+    function initialOf(s) {
+      const v = String(s || '').trim();
+      return v ? v.slice(0, 1).toUpperCase() : '·';
+    }
 
     function csvCell(v) {
       const s = String(v ?? '');
@@ -267,7 +306,7 @@ window.__ModuleLoader__.load({
       if (!items.length || max <= 0) return h('div', { className: 'su-empty' }, t('empty'));
       const step = Math.max(1, Math.ceil(items.length / 8));
       return h('div', { className: 'su-chartwrap' },
-        h('div', { className: 'su-bars' },
+        h('div', { className: 'su-bars' + (metric === 'cost' ? ' cost' : '') },
           items.map((x, i) =>
             h('div', {
               key: i,
@@ -402,10 +441,13 @@ window.__ModuleLoader__.load({
         },
           h('div', { className: 'su-chev' }, (s.children || []).length > 0 ? svgChevron(isOpen) : null),
           h('div', { className: 'su-sinfo' },
-            h('div', { className: 'su-sessiontitle', title: s.title }, s.title),
-            h('div', { className: 'su-meta' },
-              h('span', null, s.workspace || '—'),
-              (s.children || []).length > 0 ? h('span', { className: 'su-subbadge' }, t('list.subCount', { n: s.children.length })) : null
+            h('span', { className: 'su-avatar', style: { background: hashColor(s.title) } }, initialOf(s.title)),
+            h('div', { className: 'su-sname' },
+              h('div', { className: 'su-sessiontitle', title: s.title }, s.title),
+              h('div', { className: 'su-meta' },
+                h('span', { className: 'su-ws', style: { '--acc': hashColor(s.workspace || '—') } }, s.workspace || '—'),
+                (s.children || []).length > 0 ? h('span', { className: 'su-subbadge' }, t('list.subCount', { n: s.children.length })) : null
+              )
             )
           ),
           h('div', { className: 'su-num' }, fmtInt(s.tokens)),
@@ -443,13 +485,20 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'su-root' },
         h('style', null, CSS),
         h('div', { className: 'su-inner' },
-          h('div', { className: 'su-head' },
-            h('div', null,
+          h('div', { className: 'su-hero' },
+            h('div', { className: 'su-hero-icon' },
+              h('svg', { viewBox: '0 0 24 24', width: 22, height: 22, fill: 'none', 'aria-hidden': true },
+                h('rect', { x: 4, y: 12, width: 3.5, height: 8, rx: 1.2, fill: 'currentColor', opacity: 0.65 }),
+                h('rect', { x: 10.2, y: 8, width: 3.5, height: 12, rx: 1.2, fill: 'currentColor' }),
+                h('rect', { x: 16.4, y: 4, width: 3.5, height: 16, rx: 1.2, fill: 'currentColor', opacity: 0.85 })
+              )
+            ),
+            h('div', { className: 'su-hero-text' },
               h('h1', { className: 'su-title' }, t('page.title')),
               h('div', { className: 'su-sub' }, t('page.subtitle'))
             ),
             h('div', { className: 'su-head-actions' },
-              h('button', { className: 'su-btn', disabled: !data, onClick: () => exportCsv(data) },
+              h('button', { className: 'su-btn primary', disabled: !data, onClick: () => exportCsv(data) },
                 icon('M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10'),
                 t('export')
               ),
@@ -500,30 +549,67 @@ window.__ModuleLoader__.load({
 
           data
             ? [
-                h('div', { key: 'kpis', className: 'su-kpis' },
-                  h('div', { className: 'su-kpi' },
-                    h('div', { className: 'su-kpi-label' }, t('kpi.tokens')),
+              h('div', { key: 'kpis', className: 'su-kpis' },
+                  h('div', { className: 'su-kpi su-k1' },
+                    h('div', { className: 'su-kpi-top' },
+                      h('div', { className: 'su-kpi-label' }, t('kpi.tokens')),
+                      h('span', { className: 'su-kpi-icon' },
+                        h('svg', { viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true },
+                          h('rect', { x: 2, y: 9, width: 3, height: 5, rx: 1, fill: 'currentColor', opacity: 0.5 }),
+                          h('rect', { x: 6.5, y: 6, width: 3, height: 8, rx: 1, fill: 'currentColor' }),
+                          h('rect', { x: 11, y: 3, width: 3, height: 11, rx: 1, fill: 'currentColor', opacity: 0.8 })
+                        )
+                      )
+                    ),
                     h('div', { className: 'su-kpi-value' }, totals ? fmtInt(totals.tokens) : '—'),
                     h('div', { className: 'su-kpi-sub' }, t('kpi.tokensSub'))
                   ),
-                  h('div', { className: 'su-kpi' },
-                    h('div', { className: 'su-kpi-label' }, t('kpi.cost')),
+                  h('div', { className: 'su-kpi su-k2' },
+                    h('div', { className: 'su-kpi-top' },
+                      h('div', { className: 'su-kpi-label' }, t('kpi.cost')),
+                      h('span', { className: 'su-kpi-icon' },
+                        h('svg', { viewBox: '0 0 16 16', 'aria-hidden': true },
+                          h('text', { x: 8, y: 12, textAnchor: 'middle', fontSize: 11, fontWeight: 700, fill: 'currentColor' }, '¥')
+                        )
+                      )
+                    ),
                     h('div', { className: 'su-kpi-value' }, totals ? fmtCny(totals.costCny) : '—'),
                     h('div', { className: 'su-kpi-sub' }, totals ? fmtUsd(totals.costUsd) + ' · ' + t('kpi.costSub') : t('kpi.costSub'))
                   ),
-                  h('div', { className: 'su-kpi' },
-                    h('div', { className: 'su-kpi-label' }, t('kpi.sessions')),
+                  h('div', { className: 'su-kpi su-k3' },
+                    h('div', { className: 'su-kpi-top' },
+                      h('div', { className: 'su-kpi-label' }, t('kpi.sessions')),
+                      h('span', { className: 'su-kpi-icon' },
+                        h('svg', { viewBox: '0 0 16 16', 'aria-hidden': true },
+                          h('path', { d: 'M2 3h12v8H7l-3 3v-3H2z', fill: 'currentColor', opacity: 0.85 })
+                        )
+                      )
+                    ),
                     h('div', { className: 'su-kpi-value' }, totals ? fmtInt(totals.sessions) : '—'),
                     h('div', { className: 'su-kpi-sub' }, t('kpi.sessionsSub', { n: subSessions }))
                   ),
-                  h('div', { className: 'su-kpi' },
-                    h('div', { className: 'su-kpi-label' }, t('kpi.requests')),
+                  h('div', { className: 'su-kpi su-k4' },
+                    h('div', { className: 'su-kpi-top' },
+                      h('div', { className: 'su-kpi-label' }, t('kpi.requests')),
+                      h('span', { className: 'su-kpi-icon' },
+                        h('svg', { viewBox: '0 0 16 16', 'aria-hidden': true },
+                          h('path', { d: 'M2 7.5 14 2l-3.6 12-3-4.2z', fill: 'currentColor', opacity: 0.85 })
+                        )
+                      )
+                    ),
                     h('div', { className: 'su-kpi-value' }, totals ? fmtInt(totals.requests) : '—'),
                     h('div', { className: 'su-kpi-sub' }, t('kpi.requestsSub'))
                   )
                 ),
                 h('div', { key: 'chart', className: 'su-card' },
                   h('div', { className: 'su-cardhead' },
+                    h('div', { className: 'su-cardicon blue' },
+                      h('svg', { viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true },
+                        h('rect', { x: 2, y: 8, width: 3, height: 6, rx: 1, fill: 'currentColor', opacity: 0.55 }),
+                        h('rect', { x: 6.5, y: 5, width: 3, height: 9, rx: 1, fill: 'currentColor' }),
+                        h('rect', { x: 11, y: 2, width: 3, height: 12, rx: 1, fill: 'currentColor', opacity: 0.8 })
+                      )
+                    ),
                     h('div', { className: 'su-cardtitle' }, t('chart.title')),
                     h('div', { className: 'su-cardnote' }, data.from === data.to ? t('chart.hourly') : t('chart.daily')),
                     h('div', { className: 'su-spacer' }),
@@ -536,6 +622,14 @@ window.__ModuleLoader__.load({
                 ),
                 h('div', { key: 'list', className: 'su-card' },
                   h('div', { className: 'su-cardhead' },
+                    h('div', { className: 'su-cardicon violet' },
+                      h('svg', { viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true },
+                        h('circle', { cx: 3, cy: 4, r: 1.2, fill: 'currentColor' }),
+                        h('circle', { cx: 3, cy: 8, r: 1.2, fill: 'currentColor' }),
+                        h('circle', { cx: 3, cy: 12, r: 1.2, fill: 'currentColor' }),
+                        h('path', { d: 'M6 4h7M6 8h7M6 12h7', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round' })
+                      )
+                    ),
                     h('div', { className: 'su-cardtitle' }, t('list.title')),
                     h('span', { className: 'su-badge' }, String(rows.length)),
                     h('div', { className: 'su-spacer' }),
