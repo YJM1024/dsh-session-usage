@@ -1,0 +1,55 @@
+{
+  "name": "dsh-session-usage",
+  "version": "0.1.0",
+  "description": "Session usage by date range: tokens and estimated cost for each session, as a DeepSeek Harness sidebar panel.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "slots"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "usage",
+    "token",
+    "cost",
+    "session"
+  ],
+  "license": "MIT",
+  "author": "YJM1024",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YJM1024/dsh-session-usage.git"
+  },
+  "homepage": "https://github.com/YJM1024/dsh-session-usage",
+  "bugs": {
+    "url": "https://github.com/YJM1024/dsh-session-usage/issues"
+  }
+}

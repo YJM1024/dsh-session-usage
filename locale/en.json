@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session usage",
+    "description": "View tokens and estimated cost per session over a date range: daily totals, hourly breakdown for a single day, optional merging of sub-agents into their root session, search, sorting, and CSV export."
+  }
+}
