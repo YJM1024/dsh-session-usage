@@ -63,6 +63,17 @@ const base = (100 * 0.15 + 200 * 0.003 + 10 * 0.15 + 50 * 0.6) / 1e6;
 assert.ok(Math.abs(day.totals.costUsd - base * 2 * 2) < 1e-12, 'peak-doubled cost');
 assert.equal(day.hours.find((h) => h.hour === 10).tokens, 360);
 assert.equal(day.hours.find((h) => h.hour === 11).tokens, 360);
+assert.equal(day.granularity, 'hour');
+assert.equal(day.buckets.length, 24);
+assert.equal(day.buckets[10].tokens, 360);
+
+const minute = await svc.query({ from: '2026-01-05', to: '2026-01-05', merge: true, granularity: 'minute' });
+assert.equal(minute.buckets.length, 2, 'two active minute buckets');
+assert.deepEqual(minute.buckets.map((b) => b.label), ['10:00', '11:00']);
+
+const weekly = await svc.query({ from: '2026-01-01', to: '2026-01-11', merge: true, granularity: 'week' });
+assert.equal(weekly.totals.tokens, 720);
+assert.ok(weekly.buckets.length >= 2, 'two calendar weeks');
 
 const split = await svc.query({ from: '2026-01-05', to: '2026-01-05', merge: false });
 assert.equal(split.totals.sessions, 2);

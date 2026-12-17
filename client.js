@@ -36,6 +36,12 @@ window.__ModuleLoader__.load({
       'chart.daily': '按天',
       'chart.tokens': 'Token',
       'chart.cost': '费用',
+      'chart.by': '按{g}统计',
+      'chart.none': '勾选 Token 或费用查看趋势',
+      'gran.minute': '分钟',
+      'gran.hour': '小时',
+      'gran.day': '天',
+      'gran.week': '周',
       'list.title': '会话',
       'list.search': '搜索标题或工作区',
       'sort.tokens': '按 Token',
@@ -86,6 +92,12 @@ window.__ModuleLoader__.load({
       'chart.daily': 'by day',
       'chart.tokens': 'Tokens',
       'chart.cost': 'Cost',
+      'chart.by': 'by {g}',
+      'chart.none': 'Select Token or Cost to see the trend',
+      'gran.minute': 'Minute',
+      'gran.hour': 'Hour',
+      'gran.day': 'Day',
+      'gran.week': 'Week',
       'list.title': 'Sessions',
       'list.search': 'Search title or workspace',
       'sort.tokens': 'Tokens',
@@ -255,6 +267,20 @@ window.__ModuleLoader__.load({
 .su-bars .su-bar.on{background:linear-gradient(180deg,#38BDF8,#4D6BFE 60%,#8B5CF6);box-shadow:0 0 16px color-mix(in srgb,#4D6BFE 60%,transparent)}
 .su-bars.cost .su-bar{background:linear-gradient(180deg,#FDE68A,#F59E0B)}
 .su-bars.cost .su-bar.on{background:linear-gradient(180deg,#FCD34D,#F59E0B 55%,#EF4444)}
+.su-cardhead{flex-wrap:wrap;row-gap:8px}
+.su-check{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;font-size:12px;color:var(--dsw-alias-label-secondary);cursor:pointer;user-select:none;white-space:nowrap}
+.su-check input{width:14px;height:14px;accent-color:var(--dsw-alias-brand-primary);margin:0;cursor:pointer}
+.su-check.on{color:var(--dsw-alias-label-primary);background:color-mix(in srgb,#4D6BFE 7%,transparent);border-color:color-mix(in srgb,#4D6BFE 30%,var(--dsw-alias-border-l1))}
+.su-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.su-dot.token{background:linear-gradient(135deg,#38BDF8,#4D6BFE)}
+.su-dot.cost{background:linear-gradient(135deg,#FCD34D,#F59E0B)}
+.su-chartscroll{overflow-x:auto;overflow-y:hidden;padding-bottom:4px}
+.su-chartinner{position:relative}
+.su-bars{height:150px}
+.su-barcol{position:relative}
+.su-barlabel{position:absolute;left:50%;transform:translateX(-50%);font-size:9.5px;line-height:1;color:var(--dsw-alias-label-secondary);white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.su-chartblock+.su-chartblock{margin-top:10px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--dsw-alias-label-secondary) 18%,transparent)}
+.su-chartlab{font-size:11.5px;color:var(--dsw-alias-label-secondary);margin-bottom:4px}
 `;
 
     const pad2 = (n) => String(n).padStart(2, '0');
@@ -330,36 +356,58 @@ window.__ModuleLoader__.load({
           : h('path', { d: 'M6 4l4 4-4 4', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' })
       );
 
+    const fmtTokenShort = (n) => {
+      const a = Math.abs(Number(n) || 0);
+      if (a >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+      if (a >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+      if (a >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+      return String(n);
+    };
+
     function BarChart(props) {
       const items = props.items;
-      const metric = props.metric;
+      const kind = props.kind || 'tokens';
       const t = props.t;
       const [hover, setHover] = useState(null);
-      const vals = items.map((x) => (metric === 'tokens' ? x.tokens : (x.costUsd ?? 0)));
+      const vals = items.map((x) =>
+        kind === 'tokens' ? x.tokens : x.costUsd === null || x.costUsd === undefined ? 0 : x.costUsd / 0.15
+      );
       const max = Math.max(0, ...vals);
       if (!items.length || max <= 0) return h('div', { className: 'su-empty' }, t('empty'));
-      const step = Math.max(1, Math.ceil(items.length / 8));
-      return h('div', { className: 'su-chartwrap' },
-        h('div', { className: 'su-bars' + (metric === 'cost' ? ' cost' : '') },
-          items.map((x, i) =>
-            h('div', {
-              key: i,
-              className: 'su-barcol',
-              onMouseEnter: () => setHover(i),
-              onMouseLeave: () => setHover((cur) => (cur === i ? null : cur)),
-            }, h('div', { className: 'su-bar' + (hover === i ? ' on' : ''), style: { height: (vals[i] / max) * 100 + '%' } }))
-          )
-        ),
-        h('div', { className: 'su-axis' },
-          items.map((x, i) => h('span', { key: i, className: 'su-axistick' }, i % step === 0 ? x.label : ''))
-        ),
-        hover !== null
-          ? h('div', { className: 'su-tip', style: { left: `calc((100% - 8px) * ${(hover + 0.5) / items.length})`, top: '6px' } },
-              h('div', { className: 'su-tip-time' }, items[hover].label),
-              h('div', null, fmtInt(items[hover].tokens) + ' Token'),
-              h('div', null, fmtCny(items[hover].costUsd === null || items[hover].costUsd === undefined ? null : items[hover].costUsd / 0.15))
-            )
-          : null
+      const maxLen = items.reduce((m, x) => Math.max(m, String(x.label || '').length), 0);
+      const slot = Math.min(110, Math.max(42, maxLen * 6.4 + 10));
+      const minWidth = Math.max(items.length * slot, 300);
+      return h('div', { className: 'su-chartscroll' },
+        h('div', { className: 'su-chartinner', style: { minWidth: minWidth + 'px' } },
+          h('div', { className: 'su-bars' + (kind === 'cost' ? ' cost' : '') },
+            items.map((x, i) => {
+              const hgt = (vals[i] / max) * 78;
+              return h('div', {
+                key: i,
+                className: 'su-barcol',
+                onMouseEnter: () => setHover(i),
+                onMouseLeave: () => setHover((cur) => (cur === i ? null : cur)),
+              },
+                vals[i] > 0
+                  ? h('span', { className: 'su-barlabel', style: { bottom: 'calc(' + hgt + '% + 4px)' } },
+                      kind === 'tokens' ? fmtTokenShort(vals[i]) : '¥' + (vals[i] >= 1 ? vals[i].toFixed(2) : vals[i].toPrecision(2))
+                    )
+                  : null,
+                h('div', { className: 'su-bar' + (hover === i ? ' on' : ''), style: { height: hgt + '%' } })
+              );
+            })
+          ),
+          h('div', { className: 'su-axis' },
+            items.map((x, i) => h('span', { key: i, className: 'su-axistick' }, x.label || ''))
+          ),
+          hover !== null
+            ? h('div', { className: 'su-tip', style: { left: `calc((100% - 8px) * ${(hover + 0.5) / items.length})`, top: '4px' } },
+                h('div', { className: 'su-tip-time' }, items[hover].title || items[hover].label),
+                h('div', null, fmtInt(items[hover].tokens) + ' Token'),
+                h('div', null, fmtCny(items[hover].costUsd === null || items[hover].costUsd === undefined ? null : items[hover].costUsd / 0.15))
+              )
+            : null
+        )
       );
     }
 
@@ -374,7 +422,10 @@ window.__ModuleLoader__.load({
       const [error, setError] = useState(null);
       const [query, setQuery] = useState('');
       const [sort, setSort] = useState('tokens');
-      const [metric, setMetric] = useState('tokens');
+      const [showTokens, setShowTokens] = useState(true);
+      const [showCost, setShowCost] = useState(false);
+      const [granChoice, setGranChoice] = useState(null);
+      const gran = granChoice || (range.from === range.to ? 'hour' : 'day');
       const [open, setOpen] = useState({});
       const [pickOpen, setPickOpen] = useState(false);
       const [pickFrom, setPickFrom] = useState(range.from);
@@ -385,7 +436,7 @@ window.__ModuleLoader__.load({
         const ctrl = new AbortController();
         setLoading(true);
         setError(null);
-        const url = `${ROUTE}?from=${encodeURIComponent(range.from)}&to=${encodeURIComponent(range.to)}&merge=${merge ? '1' : '0'}`;
+        const url = `${ROUTE}?from=${encodeURIComponent(range.from)}&to=${encodeURIComponent(range.to)}&merge=${merge ? '1' : '0'}&gran=${gran}`;
         fetch(url, { signal: ctrl.signal, credentials: 'same-origin', headers: { accept: 'application/json' } })
           .then(async (res) => {
             let body = null;
@@ -406,7 +457,7 @@ window.__ModuleLoader__.load({
             setLoading(false);
           });
         return () => { alive = false; ctrl.abort(); };
-      }, [range.from, range.to, merge, nonce]);
+      }, [range.from, range.to, merge, gran, nonce]);
 
       function choosePreset(p) {
         setPreset(p);
@@ -417,7 +468,10 @@ window.__ModuleLoader__.load({
           return;
         }
         const r = presetRange(p);
-        if (r) setRange(r);
+        if (r) {
+          setRange(r);
+          setGranChoice(null);
+        }
         setPickOpen(false);
       }
       function applyPick() {
@@ -426,6 +480,7 @@ window.__ModuleLoader__.load({
         if (!parseDate(a) || !parseDate(b)) return;
         if (a > b) [a, b] = [b, a];
         setRange({ from: a, to: b });
+        setGranChoice(null);
         setPreset('custom');
         setPickOpen(false);
       }
@@ -451,12 +506,16 @@ window.__ModuleLoader__.load({
 
       const chartItems = useMemo(() => {
         if (!data) return [];
-        if (data.from === data.to && Array.isArray(data.hours)) {
-          return data.hours
-            .filter((x) => x.tokens > 0)
-            .map((x) => ({ label: pad2(x.hour) + ':00', tokens: x.tokens, costUsd: x.costUsd, requests: x.requests }));
+        if (Array.isArray(data.buckets)) {
+          return data.buckets.map((x) => ({
+            label: x.label,
+            title: x.title,
+            tokens: x.tokens,
+            costUsd: x.costUsd,
+            requests: x.requests,
+          }));
         }
-        return (data.days || []).map((x) => ({ label: x.date.slice(5), tokens: x.tokens, costUsd: x.costUsd, requests: x.requests }));
+        return (data.days || []).map((x) => ({ label: x.date.slice(5), title: x.date, tokens: x.tokens, costUsd: x.costUsd, requests: x.requests }));
       }, [data]);
 
       const subSessions = rows.filter((r) => (r.children || []).length > 0).length;
@@ -645,14 +704,39 @@ window.__ModuleLoader__.load({
                       )
                     ),
                     h('div', { className: 'su-cardtitle' }, t('chart.title')),
-                    h('div', { className: 'su-cardnote' }, data.from === data.to ? t('chart.hourly') : t('chart.daily')),
+                    h('div', { className: 'su-cardnote' }, t('chart.by', { g: t('gran.' + gran) })),
                     h('div', { className: 'su-spacer' }),
                     h('div', { className: 'su-seg' },
-                      h('button', { className: metric === 'tokens' ? 'on' : '', onClick: () => setMetric('tokens') }, t('chart.tokens')),
-                      h('button', { className: metric === 'cost' ? 'on' : '', onClick: () => setMetric('cost') }, t('chart.cost'))
+                      ['minute', 'hour', 'day', 'week'].map((g) =>
+                        h('button', { key: g, className: gran === g ? 'on' : '', onClick: () => setGranChoice(g) }, t('gran.' + g))
+                      )
+                    ),
+                    h('label', { className: 'su-check' + (showTokens ? ' on' : '') },
+                      h('input', { type: 'checkbox', checked: showTokens, onChange: (e) => setShowTokens(e.target.checked) }),
+                      h('span', { className: 'su-dot token' }),
+                      t('chart.tokens')
+                    ),
+                    h('label', { className: 'su-check' + (showCost ? ' on' : '') },
+                      h('input', { type: 'checkbox', checked: showCost, onChange: (e) => setShowCost(e.target.checked) }),
+                      h('span', { className: 'su-dot cost' }),
+                      t('chart.cost')
                     )
                   ),
-                  h('div', { className: 'su-chart' }, h(BarChart, { items: chartItems, metric, t }))
+                  h('div', { className: 'su-chart' },
+                    !showTokens && !showCost ? h('div', { className: 'su-empty' }, t('chart.none')) : null,
+                    showTokens
+                      ? h('div', { key: 'tok', className: 'su-chartblock' },
+                          showCost ? h('div', { className: 'su-chartlab' }, t('chart.tokens')) : null,
+                          h(BarChart, { items: chartItems, kind: 'tokens', t })
+                        )
+                      : null,
+                    showCost
+                      ? h('div', { key: 'cost', className: 'su-chartblock' },
+                          showTokens ? h('div', { className: 'su-chartlab' }, t('chart.cost')) : null,
+                          h(BarChart, { items: chartItems, kind: 'cost', t })
+                        )
+                      : null
+                  )
                 ),
                 h('div', { key: 'list', className: 'su-card' },
                   h('div', { className: 'su-cardhead' },

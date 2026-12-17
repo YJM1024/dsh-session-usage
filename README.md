@@ -8,7 +8,7 @@ It adds a "会话用量 / Session usage" entry to the left sidebar (next to Cont
 
 - Date-range filter with presets plus a custom start/end (a single day is supported; the trend chart then switches to hourly).
 - KPI cards: billed tokens, estimated cost (USD and CNY), sessions, requests.
-- Trend chart: tokens or cost per day, or per hour for a single day.
+- Trend chart: Token and cost are independent checkboxes and can be shown together; granularity can be minute, hour, day or week; every bar carries its value label.
 - Session list: search, sort by tokens / cost / recent activity, share bars, expandable sub-sessions.
 - CSV export of the current view (roots and sub-sessions).
 - Chinese and English UI.

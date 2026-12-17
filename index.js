@@ -51,6 +51,7 @@ export function apply(ctx) {
               from,
               to,
               merge: url.searchParams.get('merge') !== '0',
+              granularity: url.searchParams.get('gran') ?? undefined,
             });
             if (req.method === 'HEAD') {
               res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
